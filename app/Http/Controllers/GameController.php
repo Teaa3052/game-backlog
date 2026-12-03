@@ -11,7 +11,7 @@ class GameController extends Controller
     public function index(): Response
     {
         return Inertia::render('games/index', [
-            'games' => Game::orderBy('title')->take(24)->get(),
+            'games' => Game::orderBy('title')->paginate(24),
         ]);
     }
 }
