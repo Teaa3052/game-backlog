@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 
 type Game = {
     id: number;
@@ -32,6 +32,18 @@ export default function GamesIndex({ games }: { games: GamePage }) {
                 <p>
                     {game.genre} | {game.platform}
                 </p>
+                <button
+                    className="mt-2 rounded-md border px-3 py-1 text-sm"
+                    onClick={() =>
+                        router.post(
+                            '/backlog',
+                            { game_id: game.id },
+                            { preserveScroll: true },
+                        )
+                    }
+                >
+                    Add to backlog
+                </button>
             </div>
         </div>
     ));
