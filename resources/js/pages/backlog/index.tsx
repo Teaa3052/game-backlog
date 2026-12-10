@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 
 type Entry = {
     id: number;
@@ -19,7 +19,22 @@ export default function BacklogIndex({ entries }: { entries: Entry[] }) {
             />
             <div className="p-3">
                 <h3>{entry.game.title}</h3>
-                <p>{entry.status}</p>
+                <select
+                    className="mt-2 rounded-md border px-2 py-1 text-sm"
+                    value={entry.status}
+                    onChange={(e) =>
+                        router.patch(
+                            `/backlog/${entry.id}`,
+                            { status: e.target.value },
+                            { preserveScroll: true },
+                        )
+                    }
+                >
+                    <option value="want_to_play">Want to play</option>
+                    <option value="playing">Playing</option>
+                    <option value="completed">Completed</option>
+                    <option value="dropped">Dropped</option>
+                </select>
             </div>
         </div>
     ));

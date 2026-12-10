@@ -30,4 +30,20 @@ class BacklogEntryController extends Controller
 
         return back();
     }
+
+    public function update(Request $request, int $id): RedirectResponse
+    {
+        $entry = $request->user()->backlogEntries()->findOrFail($id);
+
+        $validated = $request->validate([
+            'status' => [
+                'required',
+                'in:want_to_play,playing,completed,dropped',
+            ],
+        ]);
+
+        $entry->update($validated);
+
+        return back();
+    }
 }
